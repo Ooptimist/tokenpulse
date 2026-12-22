@@ -1,0 +1,31 @@
+[package]
+name = "token-consume-dashboard"
+version = "0.1.0"
+description = "Unified local AI Token consumption dashboard for Codex, Antigravity, WorkBuddy, and DeepSeek Harness"
+authors = ["TokenPulse"]
+edition = "2021"
+default-run = "tokenpulse"
+
+[lib]
+name = "token_consume_dashboard_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "tokenpulse"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+walkdir = "2"
+dirs = "6"
+rusqlite = { version = "0.35", features = ["bundled"] }
+rayon = "1.10"
+zstd = "0.13"
+window-vibrancy = "0.8"

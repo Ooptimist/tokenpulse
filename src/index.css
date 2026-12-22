@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --frost-blur: 24px;
+    --frost-modal-blur: 38px;
+    --frost-scrim-blur: 12px;
+    --frost-sat: 175%;
+    --frost-card-bg: rgba(255, 255, 255, 0.70);
+    --frost-card-border: rgba(255, 255, 255, 0.78);
+    --frost-sub-bg: rgba(255, 255, 255, 0.58);
+    --frost-modal-bg: rgba(255, 255, 255, 0.80);
+    --frost-shadow: 0 8px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    --frost-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  html.dark {
+    --frost-card-bg: rgba(18, 20, 28, 0.62);
+    --frost-card-border: rgba(255, 255, 255, 0.16);
+    --frost-sub-bg: rgba(30, 33, 46, 0.42);
+    --frost-modal-bg: rgba(18, 20, 28, 0.78);
+    --frost-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --frost-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family:
+      "Inter",
+      "Segoe UI Variable",
+      "Microsoft YaHei UI",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+  }
+
+  html {
+    color-scheme: light;
+    background-color: #f4f6f9;
+    color: #111827;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #0e0e11;
+    color: #f4f4f6;
+  }
+
+  html[data-appearance="frosted"],
+  html[data-appearance="frosted"] body,
+  html[data-appearance="frosted"] #root {
+    background-color: transparent !important;
+  }
+
+  html.floating-window-root,
+  html.floating-window-root body,
+  html.floating-window-root #root {
+    background: transparent !important;
+    overflow: hidden !important;
+    user-select: none;
+  }
+
+  /* Custom sleek range slider */
+  input[type="range"].tp-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(100, 116, 139, 0.34);
+    outline: none;
+  }
+
+  .dark input[type="range"].tp-range {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  input[type="range"].tp-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #0ea5e9;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 6px rgba(14, 165, 233, 0.45);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  input[type="range"].tp-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .dark input[type="range"].tp-range::-webkit-slider-thumb {
+    border-color: #16161a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.18);
+    border-radius: 9999px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.32);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.30);
+  }
+}
+
+/* =====================================================================
+   Frosted Glass Surface System (activated when appearanceStyle === "frosted")
+   ===================================================================== */
+
+html[data-appearance="frosted"] .tp-card {
+  background-color: var(--frost-card-bg) !important;
+  background-image: var(--frost-grain);
+  border-color: var(--frost-card-border) !important;
+  backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-sat));
+  -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-sat));
+  box-shadow: var(--frost-shadow);
+}
+
+html[data-appearance="frosted"] .tp-control {
+  background-color: var(--frost-card-bg) !important;
+  border-color: var(--frost-card-border) !important;
+  backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-sat));
+  -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-sat));
+}
+
+html[data-appearance="frosted"] .tp-subcard {
+  background-color: var(--frost-sub-bg) !important;
+}
+
+/* Modal Scrim: no nested backdrop-filter (dashboard layer itself applies real CSS filter: blur) */
+html[data-appearance="frosted"] .tp-scrim {
+  background-color: rgba(15, 23, 42, 0.22);
+}
+
+html.dark[data-appearance="frosted"] .tp-scrim {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+html[data-appearance="frosted"] .tp-modal {
+  background-color: var(--frost-modal-bg) !important;
+  background-image: var(--frost-grain);
+  border-color: var(--frost-card-border) !important;
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html.dark[data-appearance="frosted"] .tp-modal {
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html[data-appearance="frosted"] .tp-popover {
+  background-color: var(--frost-modal-bg) !important;
+  background-image: var(--frost-grain);
+  border-color: var(--frost-card-border) !important;
+  backdrop-filter: blur(var(--frost-modal-blur)) saturate(var(--frost-sat));
+  -webkit-backdrop-filter: blur(var(--frost-modal-blur)) saturate(var(--frost-sat));
+}
+
+/* High-contrast readable typography boost on Frosted Glass (WCAG AA/AAA) */
+html[data-appearance="frosted"]:not(.dark) .text-slate-400,
+html[data-appearance="frosted"]:not(.dark) .text-slate-500 {
+  color: #334155 !important; /* slate-700: crisp legible charcoal on light glass */
+}
+
+html[data-appearance="frosted"]:not(.dark) .text-slate-600 {
+  color: #1e293b !important; /* slate-800 */
+}
+
+html.dark[data-appearance="frosted"] .dark\:text-zinc-500,
+html.dark[data-appearance="frosted"] .dark\:text-zinc-600 {
+  color: #cbd5e1 !important; /* slate-300: crisp legible silver on dark glass */
+}
+
+html.dark[data-appearance="frosted"] .dark\:text-zinc-400 {
+  color: #e2e8f0 !important; /* slate-200 */
+}

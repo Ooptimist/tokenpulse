@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# 本地镜像与开发环境配置
+.cargo/config.toml
+.vscode/
+.idea/
+
+# 敏感配置、数据库与日志
+.env
+.env.*
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pdb
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
